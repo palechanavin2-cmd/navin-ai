@@ -1,0 +1,15 @@
+{
+  "files_read": [
+    "navin_starter_corpus.txt",
+    "navin_starter_sft.jsonl"
+  ],
+  "raw_chars": 85266,
+  "total_lines_before_cap": 828,
+  "unique_lines": 89,
+  "cleaned_train_lines": 480,
+  "cleaned_val_lines": 54,
+  "train_chars": 46697,
+  "val_chars": 5629,
+  "devanagari_hindi_chars": 4155,
+  "sft_pairs_cleaned": 80
+}

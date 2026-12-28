@@ -1,0 +1,36 @@
+{
+  "stage": "sft",
+  "history": [
+    {
+      "step": 0,
+      "sft_loss": 4.71,
+      "elapsed_sec": 0.08
+    },
+    {
+      "step": 60,
+      "sft_loss": 3.1347,
+      "elapsed_sec": 12.55
+    },
+    {
+      "step": 120,
+      "sft_loss": 2.0529,
+      "elapsed_sec": 24.12
+    },
+    {
+      "step": 180,
+      "sft_loss": 0.9921,
+      "elapsed_sec": 35.57
+    },
+    {
+      "step": 240,
+      "sft_loss": 0.4164,
+      "elapsed_sec": 46.93
+    },
+    {
+      "step": 300,
+      "sft_loss": 0.1905,
+      "elapsed_sec": 58.22
+    }
+  ],
+  "checkpoint": "/home/antigravity/navin_ai/model/checkpoints/navin_sft.pt"
+}

@@ -1,0 +1,54 @@
+Navin: मशीन लर्निंग में कंप्यूटर को नियम लिखकर नहीं बल्कि डेटा से उदाहरण देकर सिखाया जाता है ताकि वह पैटर्न पहचान सके।
+User: आप कौन हैं?
+Namaste! Main Navin AI hoon. Main chat, coding, padhai, website banane, image studio, video studio aur translator ke kaam kar sakta hoon.
+To study effectively, use active recall, spaced repetition, practice problems, and teach concepts back in your own words.
+भारत की राजधानी नई दिल्ली है और हिंदी तथा अंग्रेजी प्रमुख संपर्क भाषाएँ हैं।
+An image is represented digitally as a grid of pixels with red, green, and blue color channels.
+User: How does fine-tuning work?
+Backpropagation loss ko output layer se input layer tak bhejta hai taaki weights update ho sakein.
+Newton's first law states that an object remains at rest or in uniform motion unless acted upon by an external force.
+India is the world's largest democracy with rich diversity in languages, science, history, and technology.
+Navin: Newton ka second law kehta hai ki Force = mass x acceleration (F = ma). Jitna zyada mass hoga, utna zyada force chahiye accelerate karne ke liye.
+HTML defines the structure of a web page, CSS controls its visual layout and styling, and JavaScript adds interactivity.
+Navin: Newton ka second law kehta hai ki Force = mass x acceleration (F = ma). Jitna zyada mass hoga, utna zyada force chahiye accelerate karne ke liye.
+To study effectively, use active recall, spaced repetition, practice problems, and teach concepts back in your own words.
+Navin: Python mein for loop aise likhte hain: for i in range(5): print(i). Yeh 0 se 4 tak print karega.
+Newton's first law states that an object remains at rest or in uniform motion unless acted upon by an external force.
+Navin: Fine-tuning starts from a pretrained model checkpoint and continues training on curated instruction-response pairs with a smaller learning rate.
+Gravity attracts objects with mass toward one another and keeps planets orbiting around the Sun.
+Navin AI is a self-hosted artificial intelligence assistant designed to support English, Hindi, and Hinglish without relying on any external paid API.
+Always verify code outputs with automated tests before deploying changes to users.
+Always verify code outputs with automated tests before deploying changes to users.
+Namaste! Main Navin AI hoon. Main chat, coding, padhai, website banane, image studio, video studio aur translator ke kaam kar sakta hoon.
+Git is a distributed version control system that tracks code changes using commits, branches, merges, and pull requests.
+User: Website kaise banate hain?
+User: वेबसाइट के लिए कौन सी भाषाएँ सीखें?
+BPE tokenizer baar-baar aane wale character pairs ko merge karke ek compact vocabulary banata hai.
+न्यूटन के गति का दूसरा नियम बताता है कि बल बराबर द्रव्यमान गुणा त्वरण होता है (F = ma)।
+User: How do I debug Python code?
+SQL databases like PostgreSQL and SQLite store structured relational data in tables with primary and foreign keys.
+Python mein function banane ke liye def keyword use kiya jata hai aur dictionary key-value pairs store karti hai.
+Navin: Photosynthesis is how plants make food: they absorb sunlight, water, and carbon dioxide to produce glucose and release oxygen.
+Dropout regularization randomly disables neurons during training to help the network generalize better.
+Machine learning enables computers to learn patterns from data without being explicitly programmed for every rule.
+India is the world's largest democracy with rich diversity in languages, science, history, and technology.
+Navin: Main Hindi, English aur Hinglish mein chat, coding help, study tutor, website builder, image studio, video studio, translator aur API portal provide karta hoon.
+Newton's first law states that an object remains at rest or in uniform motion unless acted upon by an external force.
+Navin: Python mein for loop aise likhte hain: for i in range(5): print(i). Yeh 0 se 4 tak print karega.
+मशीन लर्निंग एक ऐसी तकनीक है जिसमें कंप्यूटर डेटा से पैटर्न सीखकर निर्णय लेना सीखते हैं।
+SQL databases like PostgreSQL and SQLite store structured relational data in tables with primary and foreign keys.
+Navin: Photosynthesis is how plants make food: they absorb sunlight, water, and carbon dioxide to produce glucose and release oxygen.
+Self-hosted APIs give developers full ownership over data privacy, rate limits, and deployment costs.
+SQL databases like PostgreSQL and SQLite store structured relational data in tables with primary and foreign keys.
+An image is represented digitally as a grid of pixels with red, green, and blue color channels.
+न्यूटन के गति का दूसरा नियम बताता है कि बल बराबर द्रव्यमान गुणा त्वरण होता है (F = ma)।
+प्रकाश संश्लेषण की प्रक्रिया में पौधे सूर्य के प्रकाश, पानी और कार्बन डाइऑक्साइड की सहायता से भोजन और ऑक्सीजन बनाते हैं।
+User: How does fine-tuning work?
+भारत की राजधानी नई दिल्ली है और हिंदी तथा अंग्रेजी प्रमुख संपर्क भाषाएँ हैं।
+Machine learning enables computers to learn patterns from data without being explicitly programmed for every rule.
+GPU acceleration speeds up neural network matrix multiplication dramatically compared to CPU-only execution.
+प्रकाश संश्लेषण की प्रक्रिया में पौधे सूर्य के प्रकाश, पानी और कार्बन डाइऑक्साइड की सहायता से भोजन और ऑक्सीजन बनाते हैं।
+नमस्ते! मैं नविन एआई हूँ। बताइए आज मैं आपकी पढ़ाई, कोडिंग या वेबसाइट बनाने में कैसे मदद करूँ?
+Gravity attracts objects with mass toward one another and keeps planets orbiting around the Sun.
+Git is a distributed version control system that tracks code changes using commits, branches, merges, and pull requests.
+Dropout regularization randomly disables neurons during training to help the network generalize better.

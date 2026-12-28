@@ -1,0 +1,17 @@
+{
+  "vocab_size": 768,
+  "learned_merges": 506,
+  "initial_bytes": 52932,
+  "compressed_tokens": 18603,
+  "compression_ratio": 2.85,
+  "special_tokens": [
+    "<PAD>",
+    "<BOS>",
+    "<EOS>",
+    "<UNK>",
+    "<USER>",
+    "<NAVIN>"
+  ],
+  "roundtrip_test": "PASS",
+  "sample_tokens": 27
+}

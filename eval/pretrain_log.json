@@ -1,0 +1,61 @@
+{
+  "stage": "pretrain",
+  "device": "cpu",
+  "preset": "navin-mini-cpu",
+  "param_count": 918656,
+  "vocab_size": 768,
+  "train_tokens": 19378,
+  "val_tokens": 2650,
+  "history": [
+    {
+      "step": 0,
+      "train_loss": 6.6671,
+      "val_loss": 6.671,
+      "lr": 0.00015,
+      "elapsed_sec": 1.88
+    },
+    {
+      "step": 50,
+      "train_loss": 5.6094,
+      "val_loss": 5.4932,
+      "lr": 0.002924,
+      "elapsed_sec": 13.31
+    },
+    {
+      "step": 100,
+      "train_loss": 5.4712,
+      "val_loss": 5.3672,
+      "lr": 0.002492,
+      "elapsed_sec": 24.18
+    },
+    {
+      "step": 150,
+      "train_loss": 5.1378,
+      "val_loss": 5.1623,
+      "lr": 0.001801,
+      "elapsed_sec": 34.65
+    },
+    {
+      "step": 200,
+      "train_loss": 4.8848,
+      "val_loss": 4.9497,
+      "lr": 0.001064,
+      "elapsed_sec": 45.45
+    },
+    {
+      "step": 250,
+      "train_loss": 4.6839,
+      "val_loss": 4.7685,
+      "lr": 0.000507,
+      "elapsed_sec": 56.36
+    },
+    {
+      "step": 300,
+      "train_loss": 4.5105,
+      "val_loss": 4.6486,
+      "lr": 0.0003,
+      "elapsed_sec": 67.16
+    }
+  ],
+  "checkpoint": "/home/antigravity/navin_ai/model/checkpoints/navin_base.pt"
+}

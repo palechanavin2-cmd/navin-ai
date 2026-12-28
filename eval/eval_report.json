@@ -1,0 +1,36 @@
+{
+  "checkpoint_evaluated": "navin_sft.pt",
+  "stage": "sft",
+  "preset": "navin-mini-cpu",
+  "device": "cpu",
+  "param_count": 918656,
+  "vocab_size": 768,
+  "n_layer": 4,
+  "n_head": 4,
+  "n_embd": 128,
+  "block_size": 128,
+  "val_loss": 6.8456,
+  "perplexity": 939.74,
+  "sample_generations": [
+    {
+      "lang": "hinglish",
+      "prompt": "User: Tumhara naam kya hai?\nNavin:",
+      "completion": "मशीन लर्निंग को नियीन लर्निंग में को नहीन लर्निंग में को नही है?"
+    },
+    {
+      "lang": "english",
+      "prompt": "User: What is a Transformer?\nNavin:",
+      "completion": "मैं नविन एआई (Navin AI) हूँ, एक स्व-हो हिंदी हिंदी, अंग्रेजी और हिंग्लिश में मद करता है।"
+    },
+    {
+      "lang": "hindi",
+      "prompt": "User: आप कौन हैं?\nNavin:",
+      "completion": "मैं नविन एआई (Navin AI) हूँ, एक स्व-होस्टेड एआई सहायक जो हिंदी, अंग्रेजी और हिंग्लिश में मदद करता है।"
+    },
+    {
+      "lang": "hinglish",
+      "prompt": "User: API mein token limit hai kya?\nNavin:",
+      "completion": "मशीन लर्निंग कंड के लिखायकर नहीं बल्कि या है जोी पी प्रोग्राली प्रोग्राली प्रोग एआई, वेब डेवह पहयमे"
+    }
+  ]
+}

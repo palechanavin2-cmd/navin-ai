@@ -2,6 +2,7 @@ __pycache__/
 *.pyc
 server/navin_users.db
 server/navin_api_keys.json
+server/gpu_config.json
 .env
 outputs/images/*.png
 outputs/videos/*.mp4

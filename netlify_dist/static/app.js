@@ -249,7 +249,60 @@ document.getElementById("copy-site-btn").addEventListener("click", () => {
   if (lastWebsiteHtml) navigator.clipboard.writeText(lastWebsiteHtml);
 });
 
-// 5. Image Studio
+// 5. Image Studio + Google Colab GPU Connector
+async function loadGpuStatus() {
+  const statusEl = document.getElementById("gpu-status-text");
+  const discBtn = document.getElementById("disconnect-gpu-btn");
+  const urlInput = document.getElementById("colab-gpu-url");
+  if (!statusEl) return;
+  try {
+    const s = await apiJson("/v1/gpu/status");
+    if (s.connected) {
+      statusEl.innerHTML = `<span style="color:var(--emerald);font-weight:600;">Connected to ${s.gpu || "Colab GPU"} (${s.model || "SDXL-Turbo"})</span>`;
+      if (urlInput && s.url) urlInput.value = s.url;
+      if (discBtn) discBtn.style.display = "inline-flex";
+    } else {
+      statusEl.textContent = "Not connected (using built-in CPU artwork renderer).";
+      if (discBtn) discBtn.style.display = "none";
+    }
+  } catch {
+    statusEl.textContent = "Not connected (using built-in CPU artwork renderer).";
+  }
+}
+
+document.getElementById("connect-gpu-btn").addEventListener("click", async () => {
+  const url = document.getElementById("colab-gpu-url").value.trim();
+  if (!url) {
+    showToast("Paste your Colab trycloudflare.com URL first.");
+    return;
+  }
+  const btn = document.getElementById("connect-gpu-btn");
+  btn.disabled = true;
+  btn.textContent = "Connecting…";
+  try {
+    const res = await apiJson("/v1/gpu/connect", {
+      method: "POST",
+      body: JSON.stringify({ url }),
+    });
+    showToast(res.message || "Colab GPU connected!");
+    await loadGpuStatus();
+  } catch (err) {
+    showToast(`GPU Error: ${err.message}`);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Connect GPU";
+  }
+});
+
+document.getElementById("disconnect-gpu-btn").addEventListener("click", async () => {
+  await apiJson("/v1/gpu/connect", { method: "POST", body: JSON.stringify({ url: "" }) });
+  document.getElementById("colab-gpu-url").value = "";
+  showToast("Colab GPU disconnected.");
+  await loadGpuStatus();
+});
+
+loadGpuStatus();
+
 document.getElementById("image-form").addEventListener("submit", async (e) => {
   e.preventDefault();
   const btn = e.target.querySelector("button[type=submit]");

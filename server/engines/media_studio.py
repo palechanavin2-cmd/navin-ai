@@ -23,7 +23,48 @@ from typing import Tuple
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-from config import LOCAL_GPU_MEDIA_URL, OUTPUT_IMAGES_DIR, OUTPUT_VIDEOS_DIR
+from config import BASE_DIR, LOCAL_GPU_MEDIA_URL, OUTPUT_IMAGES_DIR, OUTPUT_VIDEOS_DIR
+
+GPU_CONFIG_FILE = BASE_DIR / "server" / "gpu_config.json"
+
+
+def get_gpu_media_url() -> str:
+    if GPU_CONFIG_FILE.exists():
+        try:
+            data = json.loads(GPU_CONFIG_FILE.read_text(encoding="utf-8"))
+            url = (data.get("gpu_media_url") or "").strip().rstrip("/")
+            if url:
+                return url
+        except (json.JSONDecodeError, OSError):
+            pass
+    return (LOCAL_GPU_MEDIA_URL or "").strip().rstrip("/")
+
+
+def set_gpu_media_url(url: str) -> str:
+    clean = (url or "").strip().rstrip("/")
+    GPU_CONFIG_FILE.parent.mkdir(parents=True, exist_ok=True)
+    GPU_CONFIG_FILE.write_text(json.dumps({"gpu_media_url": clean}, indent=2), encoding="utf-8")
+    return clean
+
+
+def check_gpu_media_health(url: str | None = None) -> dict:
+    target = (url if url is not None else get_gpu_media_url()).strip().rstrip("/")
+    if not target:
+        return {"connected": False, "url": "", "gpu": None, "model": None}
+    try:
+        req = urllib.request.Request(f"{target}/health", method="GET")
+        with urllib.request.urlopen(req, timeout=8) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+            return {
+                "connected": bool(data.get("status") == "ok"),
+                "url": target,
+                "cuda": data.get("cuda", False),
+                "gpu": data.get("gpu"),
+                "model": data.get("model"),
+                "model_loaded": data.get("model_loaded", False),
+            }
+    except Exception as exc:
+        return {"connected": False, "url": target, "error": str(exc)}
 
 
 PALETTES = {
@@ -79,17 +120,18 @@ def _make_gradient(width: int, height: int, c1: Tuple[int, int, int], c2: Tuple[
 
 
 def _try_gpu_image(prompt: str, width: int, height: int) -> bytes | None:
-    if not LOCAL_GPU_MEDIA_URL:
+    gpu_url = get_gpu_media_url()
+    if not gpu_url:
         return None
     try:
         payload = json.dumps({"prompt": prompt, "width": width, "height": height}).encode("utf-8")
         req = urllib.request.Request(
-            f"{LOCAL_GPU_MEDIA_URL.rstrip('/')}/generate-image",
+            f"{gpu_url}/generate-image",
             data=payload,
             headers={"Content-Type": "application/json"},
             method="POST",
         )
-        with urllib.request.urlopen(req, timeout=90) as resp:
+        with urllib.request.urlopen(req, timeout=120) as resp:
             data = json.loads(resp.read().decode("utf-8"))
             b64 = data.get("image_base64")
             if b64:
@@ -104,16 +146,18 @@ def generate_local_image(prompt: str, style: str = "landscape", palette: str = "
     fname = f"navin_img_{int(time.time())}_{abs(_seed_from_prompt(prompt)) % 9999}.png"
     out_path = OUTPUT_IMAGES_DIR / fname
 
-    # Optional real GPU diffusion backend if user connected one
-    gpu_bytes = _try_gpu_image(prompt, width, height)
+    # Optional real GPU diffusion backend if user connected Google Colab / local GPU
+    gpu_bytes = _try_gpu_image(prompt, 768, 512)
     if gpu_bytes:
         out_path.write_bytes(gpu_bytes)
+        with Image.open(out_path) as im:
+            w, h = im.size
         return {
             "url": f"/outputs/images/{fname}",
             "filename": fname,
-            "engine": "local-gpu-diffusers (SDXL)",
-            "width": width,
-            "height": height,
+            "engine": "colab-gpu-diffusers (SDXL-Turbo)",
+            "width": w,
+            "height": h,
             "prompt": prompt,
             "external_api_used": False,
         }

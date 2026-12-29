@@ -31,7 +31,13 @@ from server.auth import NavinAuthManager, is_smtp_configured
 from server.engines.coding_engine import assist_code
 from server.engines.extra_tools import run_extra_tool
 from server.engines.llm_engine import NavinLLMEngine
-from server.engines.media_studio import generate_local_image, generate_local_video
+from server.engines.media_studio import (
+    check_gpu_media_health,
+    generate_local_image,
+    generate_local_video,
+    get_gpu_media_url,
+    set_gpu_media_url,
+)
 from server.engines.tutor_engine import teach_topic
 from server.engines.website_builder import build_website
 
@@ -425,6 +431,31 @@ def tutor_endpoint(req: TutorRequest):
 @app.post("/v1/website/build")
 def website_endpoint(req: WebsiteRequest):
     return build_website(req.prompt, req.brand_name, req.theme)
+
+
+class GPUConnectRequest(BaseModel):
+    url: str = ""
+
+
+@app.get("/v1/gpu/status")
+def gpu_status():
+    return check_gpu_media_health()
+
+
+@app.post("/v1/gpu/connect")
+def gpu_connect(req: GPUConnectRequest):
+    clean = (req.url or "").strip().rstrip("/")
+    if not clean:
+        set_gpu_media_url("")
+        return {"connected": False, "url": "", "message": "Colab GPU disconnected. Using local CPU renderer."}
+    status = check_gpu_media_health(clean)
+    if not status.get("connected"):
+        raise HTTPException(
+            status_code=400,
+            detail=f"Could not reach Colab GPU worker at {clean}/health ({status.get('error', 'unreachable')}).",
+        )
+    set_gpu_media_url(clean)
+    return {**status, "message": "Google Colab GPU connected! SDXL-Turbo real AI images enabled."}
 
 
 @app.post("/v1/images/generate")

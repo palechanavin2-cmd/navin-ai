@@ -1,65 +1,117 @@
-"""Optional Self-Hosted GPU Media Server (Zero Paid APIs).
+"""Self-Hosted GPU Media Worker for Navin AI (Zero Paid APIs).
 
-Run this file on a GPU machine (Google Colab T4/A100, Kaggle, or local RTX GPU)
-to upgrade Navin AI Image Studio & Video Studio to open-source diffusion models:
-- Image Generation: Stable Diffusion / SDXL (via HuggingFace diffusers)
-- Video Generation: AnimateDiff / ModelScope Text-to-Video (via diffusers)
-
-Then set NAVIN_GPU_MEDIA_URL=http://<gpu-host>:8001 on your main Navin AI server.
+Run on Google Colab (Free T4 GPU), Kaggle GPU, or a local NVIDIA GPU PC:
+- Real photorealistic AI Image Generation using open-source SDXL-Turbo (diffusers).
+- Pipeline is cached globally in VRAM so the 2nd+ image generates in ~1-3 seconds on T4!
+- Set NAVIN_GPU_MEDIA_URL (or POST /v1/gpu/connect on Navin AI server) to the public URL.
 """
 
+import base64
 import io
-from pathlib import Path
+import os
+import threading
 from typing import Optional
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
-app = FastAPI(title="Navin AI — Optional Local GPU Media Worker")
+app = FastAPI(title="Navin AI — Free GPU Media Worker (SDXL-Turbo)")
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+_pipe_lock = threading.Lock()
+_sdxl_pipe = None
+_model_id = os.environ.get("NAVIN_SDXL_MODEL", "stabilityai/sdxl-turbo")
 
 
-class MediaPrompt(BaseModel):
+class ImagePromptRequest(BaseModel):
     prompt: str
     width: int = 768
     height: int = 512
-    num_inference_steps: int = 25
-    num_frames: int = 16
+    num_inference_steps: int = 4
+    seed: Optional[int] = None
+
+
+def _get_sdxl_pipe():
+    global _sdxl_pipe
+    if _sdxl_pipe is not None:
+        return _sdxl_pipe
+    with _pipe_lock:
+        if _sdxl_pipe is not None:
+            return _sdxl_pipe
+        import torch
+        from diffusers import AutoPipelineForText2Image
+
+        if not torch.cuda.is_available():
+            raise RuntimeError("CUDA GPU is required for SDXL-Turbo image generation.")
+        pipe = AutoPipelineForText2Image.from_pretrained(
+            _model_id,
+            torch_dtype=torch.float16,
+            variant="fp16",
+        ).to("cuda")
+        _sdxl_pipe = pipe
+        return _sdxl_pipe
 
 
 @app.get("/health")
 def health():
     import torch
+
+    cuda = torch.cuda.is_available()
     return {
         "status": "ok",
-        "cuda": torch.cuda.is_available(),
-        "gpu": torch.cuda.get_device_name(0) if torch.cuda.is_available() else None,
+        "cuda": cuda,
+        "gpu": torch.cuda.get_device_name(0) if cuda else None,
+        "model": _model_id,
+        "model_loaded": _sdxl_pipe is not None,
     }
 
 
 @app.post("/generate-image")
-def generate_image(req: MediaPrompt):
-    """Requires: pip install diffusers transformers accelerate safetensors torch"""
-    import base64
+def generate_image(req: ImagePromptRequest):
     import torch
-    from diffusers import AutoPipelineForText2Image
 
-    if not torch.cuda.is_available():
-        return {"error": "CUDA GPU required for Diffusers SDXL/SD generation."}
+    try:
+        pipe = _get_sdxl_pipe()
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail=str(exc))
 
-    pipe = AutoPipelineForText2Image.from_pretrained(
-        "stabilityai/sdxl-turbo", torch_dtype=torch.float16, variant="fp16"
-    ).to("cuda")
-    img = pipe(
+    width = max(512, min(int(req.width), 1024))
+    height = max(512, min(int(req.height), 1024))
+    # Ensure multiples of 8 for diffusion latents
+    width = (width // 8) * 8
+    height = (height // 8) * 8
+    steps = max(1, min(int(req.num_inference_steps), 8))
+
+    generator = None
+    if req.seed is not None:
+        generator = torch.Generator(device="cuda").manual_seed(int(req.seed))
+
+    image = pipe(
         prompt=req.prompt,
-        num_inference_steps=max(1, min(req.num_inference_steps, 50)),
+        width=width,
+        height=height,
+        num_inference_steps=steps,
         guidance_scale=0.0,
+        generator=generator,
     ).images[0]
 
     buf = io.BytesIO()
-    img.save(buf, format="PNG")
-    return {"image_base64": base64.b64encode(buf.getvalue()).decode("ascii")}
+    image.save(buf, format="PNG")
+    return {
+        "image_base64": base64.b64encode(buf.getvalue()).decode("ascii"),
+        "width": width,
+        "height": height,
+        "model": _model_id,
+    }
 
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=8001)
+
+    uvicorn.run(app, host="0.0.0.0", port=int(os.environ.get("PORT", "8001")))

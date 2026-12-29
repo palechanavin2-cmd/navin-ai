@@ -268,7 +268,14 @@
               </div>
             </div>
             <div class="note-banner" style="margin-bottom: 14px;">
-              <strong>Honest Compute Note:</strong> Is CPU server par abhi built-in Pillow procedural art/poster engine chalta hai. Photorealistic SDXL/Stable Diffusion images ke liye <code class="inline">gpu_setup/gpu_media_pipeline.py</code> ko free GPU par chalao aur <code class="inline">NAVIN_GPU_MEDIA_URL</code> set karo.
+              <strong>Google Colab Free GPU (SDXL-Turbo):</strong>
+              <span id="gpu-status-text">Not connected (using built-in CPU artwork renderer).</span>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center;">
+                <a class="btn btn-secondary btn-sm" href="https://colab.research.google.com/github/palechanavin2-cmd/navin-ai/blob/main/gpu_setup/Navin_AI_Colab_GPU.ipynb" target="_blank" rel="noopener">Open Colab Notebook ↗</a>
+                <input type="text" id="colab-gpu-url" placeholder="Paste https://xxxx.trycloudflare.com from Colab" style="flex:1;min-width:220px;padding:7px 11px;font-size:0.84rem;" />
+                <button class="btn btn-primary btn-sm" type="button" id="connect-gpu-btn">Connect GPU</button>
+                <button class="btn btn-secondary btn-sm" type="button" id="disconnect-gpu-btn" style="display:none;">Disconnect</button>
+              </div>
             </div>
             <form id="image-form">
               <div class="form-row">

@@ -54,10 +54,13 @@ def _get_sdxl_pipe():
 
         if not torch.cuda.is_available():
             raise RuntimeError("CUDA GPU is required for SDXL-Turbo image generation.")
+        cache_dir = "/content/hf_cache" if os.path.isdir("/content") else "/tmp/hf_cache"
+        os.makedirs(cache_dir, exist_ok=True)
         pipe = AutoPipelineForText2Image.from_pretrained(
             _model_id,
             torch_dtype=torch.float16,
             variant="fp16",
+            cache_dir=cache_dir,
         ).to("cuda")
         _sdxl_pipe = pipe
         return _sdxl_pipe

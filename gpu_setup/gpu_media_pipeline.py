@@ -47,6 +47,11 @@ def _get_sdxl_pipe():
         import torch
         from diffusers import AutoPipelineForText2Image
 
+        try:
+            os.getcwd()
+        except FileNotFoundError:
+            os.chdir("/content" if os.path.isdir("/content") else "/tmp")
+
         if not torch.cuda.is_available():
             raise RuntimeError("CUDA GPU is required for SDXL-Turbo image generation.")
         pipe = AutoPipelineForText2Image.from_pretrained(
